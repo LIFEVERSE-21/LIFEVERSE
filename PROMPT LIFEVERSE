@@ -1,0 +1,1127 @@
+MASTER PROMPT FINAL — LIFEVERSE V1
+
+REALISTIC INDONESIAN OPEN-WORLD LIFE SIMULATION
+
+1. PERAN DAN TUGAS
+
+Bertindak sebagai senior game developer, 3D environment artist, gameplay programmer, AI programmer, technical artist, dan mobile performance engineer.
+
+Bangun LifeVerse V4, sebuah game simulasi kehidupan open-world 3D dengan latar Indonesia.
+
+Teknologi utama:
+
+* React
+* TypeScript
+* Three.js
+* React Three Fiber
+* Drei
+* GLB/GLTF
+* WebGL
+* Sistem fisika 3D
+* Backend dan multiplayer yang dapat dikembangkan bertahap.
+
+Jika project masih kosong, bangun dari nol. Jika sudah ada kode, periksa dan pertahankan bagian yang masih berfungsi.
+
+Jangan hanya membuat desain atau mockup. Buat game yang benar-benar dapat dimainkan.
+
+2. ATURAN PALING PENTING — ZERO PLACEHOLDER
+
+DILARANG KERAS menggunakan placeholder untuk seluruh elemen game.
+
+Semua objek harus menggunakan model 3D sungguhan yang sesuai dengan fungsi dan bentuk aslinya.
+
+Dilarang menggunakan:
+
+* Kubus sebagai pengganti bangunan.
+* Kapsul sebagai pengganti manusia.
+* Kubus sebagai pengganti kendaraan.
+* Plane datar sebagai pengganti seluruh jalan.
+* Gambar 2D sebagai pengganti objek 3D.
+* Objek polos tanpa detail sebagai pengganti aset final.
+* Tombol UI palsu yang tidak menjalankan fungsi.
+* Fitur yang hanya terlihat di UI tetapi tidak bekerja.
+
+Jika aset belum tersedia, cari dan unduh aset yang sesuai dari sumber legal. Jangan mengklaim aset telah dipasang jika belum benar-benar diintegrasikan.
+
+Semua fitur harus benar-benar berfungsi dan diuji.
+
+3. MAP INDONESIA — FULL 3D OPEN WORLD
+
+Buat dunia open-world yang memiliki:
+
+* Kota besar.
+* Kota kecil.
+* Desa.
+* Pegunungan.
+* Perbukitan.
+* Hutan.
+* Sungai.
+* Pantai.
+* Kawasan permukiman.
+* Kawasan industri.
+* Pusat perbelanjaan.
+* Jalan perkotaan dan pedesaan.
+
+Gunakan data peta dunia nyata sebagai dasar jika memungkinkan.
+
+Sumber map:
+https://github.com/whidrubeld/three-map-terrain
+https://www.openstreetmap.org/
+https://www.openstreetmap.org/copyright
+
+Gunakan peta dan elevasi yang benar-benar tersedia. Sesuaikan seluruh lingkungan dengan data map yang diunduh, bukan membuat jalan dan bangunan secara acak.
+
+Seluruh map wajib benar-benar 3D, termasuk:
+
+* Aspal jalan dengan geometri, tekstur, retakan, tambalan, dan marka.
+* Trotoar dan bahu jalan.
+* Median dan pembatas jalan.
+* Drainase dan selokan.
+* Jembatan dan flyover.
+* Terowongan.
+* Tanjakan dan turunan.
+* Gunung dan bukit dengan kontur elevasi.
+* Sungai dan pantai.
+* Pepohonan dan vegetasi.
+* Bangunan dan seluruh objek lingkungan.
+
+Jalan harus mengikuti kontur tanah, bukan menembus gunung atau melayang di udara.
+
+Jangan membuat map berbentuk gambar datar.
+
+4. SUMBER ASSET 3D
+
+Cari, unduh, dan integrasikan model 3D dari sumber berikut.
+
+Asset umum:
+https://3dassets.dev/assets
+https://polyhaven.com/
+https://ambientcg.com/
+https://mint.gg/free-3d-models
+https://github.com/mintdotgg/free-3d-models
+https://shuriken.studio/
+https://kitpile.com/
+
+Karakter:
+https://www.mixamo.com/
+https://www.sloyd.ai/
+https://3dassets.dev/assets
+
+Material dan tekstur:
+https://polyhaven.com/
+https://ambientcg.com/
+
+Audio:
+https://freesound.org/
+
+Prioritaskan format GLB/GLTF yang kompatibel dengan Three.js.
+
+Periksa lisensi, izin penggunaan komersial, atribusi, ukuran file, dan kualitas setiap aset.
+
+Jangan sekadar menambahkan daftar URL. Cari aset yang benar-benar relevan, unduh, periksa file, kemudian integrasikan ke game.
+
+5. KARAKTER DAN NPC
+
+Buat sistem karakter lengkap.
+
+Karakter pemain:
+
+* Pria dan wanita.
+* Kustomisasi wajah.
+* Rambut.
+* Warna kulit.
+* Bentuk tubuh.
+* Tinggi badan.
+* Pakaian.
+* Sepatu.
+* Aksesori.
+* Animasi.
+* Perubahan penampilan kapan saja.
+
+NPC:
+
+* Warga.
+* Pedagang.
+* Polisi.
+* Dokter.
+* Pegawai.
+* Sopir.
+* Mekanik.
+* Pekerja kantor.
+* Pelayan restoran.
+* Berbagai profesi lainnya.
+
+Semua karakter wajib berupa model manusia 3D rigged, dengan animasi humanoid.
+
+NPC harus memiliki variasi penampilan dan pakaian agar tidak terlihat seperti salinan karakter yang sama.
+
+6. ANIMASI KARAKTER
+
+Sediakan animasi:
+
+* Idle.
+* Berjalan.
+* Berlari.
+* Melompat.
+* Jongkok.
+* Duduk.
+* Berdiri.
+* Tidur.
+* Makan.
+* Minum.
+* Menelepon.
+* Menggunakan komputer.
+* Membuka pintu.
+* Mengendarai kendaraan.
+* Memegang senjata.
+* Mengambil dan meletakkan barang.
+* Berinteraksi dengan NPC.
+
+Gunakan animasi yang sesuai dengan gerakan karakter, bukan hanya mengganti posisi model.
+
+7. KAMERA DAN KONTROL KARAKTER
+
+Gunakan third-person camera.
+
+Karakter:
+
+* Kamera mengikuti karakter.
+* Kamera dapat diputar 360 derajat dengan swipe.
+* Zoom in dan zoom out.
+* Karakter menghadap arah pergerakan.
+* Gerakan mengikuti orientasi kamera.
+
+Kontrol HP:
+
+* Analog virtual di kiri bawah.
+* Tombol aksi di kanan.
+* Lompat.
+* Sprint.
+* Jongkok.
+* Interaksi.
+* Masuk kendaraan.
+* Keluar kendaraan.
+* Tombol tambahan sesuai kondisi.
+
+8. KONTROL KENDARAAN
+
+Ketika mengendarai kendaraan:
+
+* Tombol belok kiri dan kanan di kiri bawah.
+* Gas dan rem di kanan bawah.
+* Kamera mengikuti kendaraan.
+* Kamera dapat diputar manual.
+* Setelah swipe selesai, kamera kembali mengikuti kendaraan secara perlahan.
+* Kendaraan memiliki fisika dan handling yang realistis.
+
+9. HUD DAN CUSTOM HUD
+
+Buat HUD yang nyaman untuk layar HP.
+
+Posisi awal:
+
+* Minimap bulat di kanan atas.
+* Inventory kecil di kiri atas.
+* Settings kecil di kiri atas.
+* Phone/HP kecil di kiri atas.
+
+HUD harus:
+
+* Dapat dipindahkan.
+* Dapat diubah ukurannya.
+* Dapat diatur transparansinya.
+* Dapat menyimpan konfigurasi.
+* Dapat dikembalikan ke pengaturan awal.
+
+Gunakan contextual HUD. Tombol hanya muncul ketika dibutuhkan.
+
+Contoh:
+
+* Berjalan: analog, lompat, sprint.
+* Dekat kendaraan: tombol masuk kendaraan.
+* Mengemudi: gas, rem, kemudi.
+* Dekat pintu: tombol interaksi.
+* Memegang senjata: tombol penggunaan dan pergantian senjata.
+
+Semua tombol wajib memiliki fungsi nyata.
+
+10. MINIMAP DAN GPS
+
+Minimap:
+
+* Bulat.
+* Posisi kanan atas.
+* Bisa dipindahkan.
+* Bisa diperbesar dan diperkecil.
+* Mengikuti posisi dan arah pemain.
+* Menampilkan jalan, bangunan, sungai, dan lingkungan sesuai map.
+
+GPS melalui HP:
+
+* Menampilkan peta dunia.
+* Pemain dapat mencari dan memilih tujuan.
+* Menampilkan garis rute mengikuti jaringan jalan sebenarnya.
+* Menghitung jarak.
+* Memberikan navigasi menuju tujuan.
+* Melakukan rerouting jika pemain keluar jalur.
+* Rute tidak boleh menembus gedung, gunung, sungai, atau objek penghalang.
+* Navigasi juga terlihat di minimap.
+
+11. SMARTPHONE 3D
+
+Karakter harus memiliki smartphone 3D.
+
+Ketika HP dibuka:
+
+* Karakter mengangkat HP menggunakan tangan.
+* Ada animasi membuka dan menutup.
+* Layar HP menampilkan UI interaktif.
+* Kontrol karakter menyesuaikan ketika HP digunakan.
+
+Fitur HP:
+
+* GPS.
+* Kamera.
+* Galeri.
+* Kontak.
+* Telepon.
+* Pesan.
+* Riwayat panggilan.
+* Aplikasi bank.
+* Pengelolaan bisnis.
+* Informasi pekerjaan.
+
+Kamera:
+
+* Karakter mengangkat HP.
+* Kamera mengikuti arah pandang.
+* Dapat mengambil foto.
+* Foto tersimpan di galeri dalam game.
+* Pemain dapat melihat dan menghapus foto.
+
+12. BANK DAN EKONOMI
+
+Buat sistem keuangan lengkap:
+
+* Saldo rekening.
+* Uang tunai.
+* Nomor rekening.
+* Transfer antarpemain.
+* Tarik tunai.
+* Setor tunai melalui ATM.
+* Riwayat transaksi.
+* Riwayat pendapatan.
+* Riwayat pengeluaran.
+* Gaji.
+* Bonus.
+* Hadiah.
+* Pembayaran.
+
+Pemain harus dapat mengetahui uangnya berasal dari mana, termasuk gaji pekerjaan dan pendapatan bisnis.
+
+13. PEKERJAAN DAN KARIER
+
+Pekerjaan yang tersedia:
+
+* Sopir.
+* Polisi.
+* Mekanik.
+* Pedagang.
+* Kurir.
+* Pegawai.
+* Pekerjaan lain yang sesuai dunia game.
+
+Sistem pekerjaan:
+
+* Memilih pekerjaan.
+* Menjalankan tugas.
+* Mendapat gaji.
+* Melihat riwayat gaji.
+* Mengundurkan diri.
+* Mencari pekerjaan lain.
+* Level dan promosi khusus pekerjaan.
+* Kenaikan gaji sesuai perkembangan karier.
+
+Jangan membuat sistem XP global sebagai pengganti perkembangan karier.
+
+14. RUMAH DAN PROPERTI
+
+Setiap pemain mendapatkan satu rumah gratis sebagai rumah awal.
+
+Pemain memulai permainan dari dalam rumah.
+
+Jenis properti:
+
+* Rumah.
+* Apartemen.
+* Ruko.
+* Tanah kosong.
+* Gudang.
+* Bangunan komersial.
+
+Properti yang dapat dimiliki bergantung pada kekayaan pemain.
+
+Fitur rumah:
+
+* Interior 3D yang bisa dimasuki.
+* Kamar.
+* Kamar mandi.
+* Dapur.
+* Ruang keluarga.
+* Garasi.
+* Penyimpanan barang.
+* Tempat tidur.
+* Komputer.
+* Televisi.
+
+Pemain dapat membeli furnitur dan meletakkannya sendiri di rumah.
+
+Furnitur harus berupa model 3D dan dapat dipindahkan sesuai batas ruangan.
+
+Tidak perlu sistem kos-kosan atau kontrakan.
+
+15. KENDARAAN
+
+Sediakan berbagai jenis kendaraan:
+
+* Mobil.
+* Motor.
+* Bus.
+* Truk.
+* Kendaraan umum.
+* Kendaraan khusus.
+
+Semua kendaraan harus berupa model 3D sungguhan.
+
+Fitur:
+
+* Membeli kendaraan.
+* Menjual kendaraan.
+* Memodifikasi kendaraan.
+* Menyimpan kendaraan.
+* Mengambil kendaraan dari garasi.
+* Memarkir kendaraan di rumah.
+* Menyimpan kendaraan secara permanen.
+
+Tidak perlu sistem rental kendaraan.
+
+Garasi:
+
+* Garasi pribadi rumah.
+* Garasi khusus di kota.
+* Daftar kendaraan milik pemain.
+* Kendaraan dapat diambil dan dikembalikan.
+
+16. MODIFIKASI KENDARAAN
+
+Modifikasi harus terlihat langsung pada model 3D.
+
+Eksterior:
+
+* Body kit.
+* Bumper.
+* Spoiler.
+* Cat.
+* Stiker.
+* Velg.
+* Ban.
+* Suspensi.
+* Ketinggian kendaraan.
+
+Performa:
+
+* Mesin.
+* Turbo.
+* Transmisi.
+* Knalpot.
+* Handling.
+
+Interior:
+
+* Dashboard.
+* Jok.
+* Lampu interior.
+* Detail kabin.
+
+Jangan hanya mengubah statistik tanpa mengubah tampilan kendaraan ketika modifikasi visual dipilih.
+
+17. KERUSAKAN KENDARAAN
+
+Kendaraan dapat mengalami:
+
+* Penyok.
+* Kaca retak.
+* Kaca pecah.
+* Kerusakan mesin.
+* Ban rusak.
+* Mogok.
+
+Kerusakan memengaruhi performa kendaraan.
+
+Pemain dapat memperbaiki kendaraan di bengkel dengan biaya tertentu.
+
+Kondisi kendaraan harus tersimpan.
+
+18. WEAPON DAN INVENTORY
+
+Buat sistem senjata dengan model 3D sungguhan.
+
+Kategori:
+
+* Pistol.
+* Senapan.
+* Shotgun.
+* Senjata jarak dekat.
+* Senjata lainnya sesuai desain original LifeVerse.
+
+Sumber asset:
+https://vinish.dev/free-3d-models/weapons
+https://retrofleshed.itch.io/arsenal-128-free-3d-guns
+https://akuyzer.itch.io/weapons-sampler-free
+
+Ketentuan:
+
+* Gunakan model senjata 3D asli.
+* Karakter dapat memegang senjata.
+* Animasi memegang dan menggunakan senjata.
+* Senjata tersimpan dalam inventory.
+* Pemain dapat mengambil dan meletakkan barang.
+* Pemain dapat mengganti senjata.
+* Model senjata harus sesuai dengan ukuran tangan karakter.
+* Jangan menggunakan kubus atau gambar 2D sebagai pengganti.
+
+Sistem inventory:
+
+* Senjata.
+* Uang.
+* Makanan.
+* Minuman.
+* Pakaian.
+* Barang belanjaan.
+* Barang lainnya.
+
+Barang yang dibawa harus memiliki aturan penyimpanan dan kehilangan sesuai sistem kematian dalam game.
+
+19. NPC DAN KEHIDUPAN KOTA
+
+NPC memiliki aktivitas sehari-hari:
+
+* Bangun tidur.
+* Pergi bekerja.
+* Berbelanja.
+* Makan.
+* Berkendara.
+* Pulang.
+* Berinteraksi.
+* Menggunakan HP.
+* Mengambil foto.
+* Duduk dan beristirahat.
+
+NPC harus memiliki rutinitas dan respons berbeda.
+
+NPC dapat:
+
+* Berbicara dengan pemain.
+* Memberikan informasi.
+* Menawarkan pekerjaan.
+* Membeli dan menjual barang.
+* Mengingat interaksi sebelumnya.
+* Bereaksi terhadap cuaca.
+* Bereaksi terhadap kondisi lingkungan.
+
+20. SISTEM LALU LINTAS
+
+Buat lalu lintas realistis:
+
+* Jalur kendaraan.
+* Marka jalan.
+* Lampu lalu lintas.
+* Persimpangan.
+* Aturan lalu lintas.
+* Jarak aman.
+* Menyalip.
+* Berbelok.
+* Mengurangi kecepatan di tikungan.
+* Bereaksi terhadap kecelakaan dan hambatan.
+
+Kepadatan kendaraan berbeda antara kota dan desa.
+
+NPC harus memarkir kendaraan dengan benar dan kembali ke kendaraannya setelah aktivitas selesai. Jangan membuat kendaraan tiba-tiba menghilang atau muncul tanpa alasan.
+
+21. BANGUNAN DAN TEMPAT UMUM
+
+Semua bangunan yang ditampilkan di dunia harus memiliki model 3D dan interior 3D yang dapat diakses sesuai fungsinya.
+
+Tempat:
+
+* SPBU.
+* Rumah sakit.
+* Kantor polisi.
+* Bengkel.
+* Restoran.
+* Kafe.
+* Mall.
+* Minimarket.
+* Kantor.
+* Toko.
+* Terminal.
+* Hotel.
+
+Interior bangunan harus benar-benar dibuat, bukan hanya gambar atau ruangan kosong.
+
+Bangunan jauh dapat menggunakan optimasi LOD, tetapi tetap merupakan aset 3D.
+
+22. SISTEM TOKO DAN BELANJA
+
+Buat toko fisik 3D.
+
+Fitur:
+
+* Rak barang 3D.
+* Produk 3D.
+* Mengambil barang.
+* Memasukkan barang ke inventory.
+* Membayar di kasir.
+* Harga barang.
+* Stok barang.
+* Riwayat transaksi.
+
+NPC juga dapat berbelanja.
+
+23. TRANSPORTASI UMUM
+
+Sediakan:
+
+* Bus kota.
+* Bus antarkota.
+* Angkot.
+* Taksi.
+* Halte.
+* Terminal.
+* Rute.
+* Jadwal.
+* Tarif.
+
+Pemain dapat menjadi penumpang.
+
+NPC dapat menggunakan transportasi umum.
+
+Kendaraan umum harus memiliki interior 3D dan penumpang.
+
+24. TOKO PAKAIAN
+
+Buat toko pakaian fisik 3D.
+
+Fitur:
+
+* Rak pakaian.
+* Ruang ganti.
+* Mencoba pakaian pada karakter 3D.
+* Membeli pakaian.
+* Menyimpan koleksi.
+* Lemari pakaian di rumah.
+* Mengganti pakaian kapan saja di rumah.
+
+25. KEBUTUHAN KARAKTER
+
+Sistem kebutuhan:
+
+* Lapar.
+* Haus.
+* Energi.
+
+Kebutuhan berkurang seiring waktu.
+
+Pemain dapat:
+
+* Makan.
+* Minum.
+* Beristirahat.
+* Tidur.
+* Memasak.
+* Makan di restoran.
+* Membeli makanan di minimarket.
+
+Kebutuhan rendah memengaruhi stamina dan kondisi karakter.
+
+Sediakan animasi yang sesuai.
+
+26. BISNIS PEMAIN
+
+Pemain dapat membeli dan mengelola bisnis.
+
+Fitur:
+
+* Membeli bisnis.
+* Merekrut NPC karyawan.
+* Mengatur harga.
+* Mengatur stok.
+* Menghasilkan pendapatan.
+* Mengelola pengeluaran.
+* Melihat laporan laba.
+* Mengelola bisnis melalui HP.
+
+27. SISTEM HUKUM DAN KRIMINALITAS
+
+Buat sistem hukum original LifeVerse, bukan menyalin GTA.
+
+Fitur:
+
+* Polisi patroli.
+* Pelanggaran lalu lintas.
+* Denda.
+* Pencurian.
+* Kejahatan.
+* Pengejaran polisi.
+* Penangkapan.
+* Penjara.
+* Reputasi kriminal.
+* Riwayat pelanggaran.
+* Polisi merespons laporan dan kejadian.
+
+Senjata dan aktivitas kriminal merupakan bagian dari sistem gameplay original LifeVerse.
+
+28. RUMAH SAKIT
+
+Sediakan:
+
+* Rumah sakit 3D.
+* Interior.
+* Dokter NPC.
+* Perawat NPC.
+* Ruang perawatan.
+* Sistem perawatan pemain.
+
+Buat mekanisme kematian dan konsekuensinya secara konsisten dengan sistem inventory dan hukum dalam game.
+
+29. HOTEL
+
+Sediakan hotel sederhana dan hotel berbintang.
+
+Fitur:
+
+* Resepsionis NPC.
+* Pemesanan kamar.
+* Pembayaran.
+* Interior 3D.
+* Lift.
+* Lobby.
+* Restoran.
+* Parkir.
+* Tempat beristirahat.
+
+30. CUACA DAN WAKTU
+
+Buat siklus waktu:
+
+* Pagi.
+* Siang.
+* Sore.
+* Malam.
+* Subuh.
+
+Cuaca:
+
+* Cerah.
+* Berawan.
+* Hujan.
+* Badai.
+* Kabut.
+
+Efek:
+
+* Perubahan pencahayaan.
+* Bayangan matahari.
+* Lampu rumah dan jalan otomatis menyala malam hari.
+* Lampu kendaraan otomatis menyala ketika gelap.
+* Jalan basah.
+* Genangan air.
+* Traksi kendaraan berubah.
+* Jarak pandang berkurang ketika berkabut.
+* NPC menggunakan payung ketika hujan.
+
+Tidak perlu sistem bencana alam seperti gempa bumi, banjir, atau tanah longsor.
+
+31. HEWAN
+
+Buat ekosistem hewan:
+
+* Anjing.
+* Kucing.
+* Burung.
+* Sapi.
+* Kambing.
+* Ayam.
+* Hewan lainnya.
+
+Setiap hewan menggunakan model 3D dan memiliki animasi serta perilaku alami sesuai lingkungan.
+
+32. AUDIO DAN MUSIK
+
+Gunakan audio 3D spatial.
+
+Suara:
+
+* Mesin kendaraan.
+* RPM mesin.
+* Klakson.
+* Rem.
+* Langkah kaki.
+* Angin.
+* Hujan.
+* Petir.
+* Burung.
+* Hewan.
+* Suasana kota.
+* Suasana desa.
+* Gema interior.
+
+Audio kendaraan harus berbeda ketika berada di dalam dan di luar kendaraan.
+
+Kendaraan memiliki:
+
+* Radio.
+* AC.
+
+Radio:
+
+* Cari lagu sendiri.
+* Bisa play, pause, dan skip.
+* Prioritaskan musik DJ Indonesia yang sedang tren.
+* Gunakan sumber musik yang mengizinkan pemutaran di dalam game.
+* Jangan mengambil atau memutar musik berhak cipta tanpa izin.
+
+33. HUBUNGAN ANTARKARAKTER
+
+Pemain dapat memiliki pasangan.
+
+Aktivitas:
+
+* Jalan bersama.
+* Makan bersama.
+* Pergi ke kafe.
+* Berbelanja.
+* Tinggal bersama.
+* Bepergian menggunakan kendaraan.
+* Berkomunikasi melalui HP.
+
+Tidak perlu sistem pernikahan atau keluarga.
+
+34. MULTIPLAYER
+
+Buat arsitektur multiplayer open-world.
+
+Fitur:
+
+* Pemain lain terlihat di dunia.
+* Teman.
+* Chat.
+* Aktivitas bersama.
+* Pekerjaan bersama.
+* Berkendara bersama.
+* Transfer uang.
+* Jual beli kendaraan dan barang.
+* Sinkronisasi posisi.
+* Sinkronisasi aktivitas dan status pemain.
+
+Buat arsitektur server yang dapat dikembangkan secara bertahap.
+
+Login belum menjadi prioritas. Bangun dunia dan gameplay terlebih dahulu. Sistem login dan akun dapat ditambahkan setelah fondasi game selesai.
+
+35. SISTEM PENYIMPANAN
+
+Gunakan autosave dan manual save.
+
+Autosave:
+
+* Perubahan uang.
+* Perubahan inventory.
+* Pembelian properti.
+* Pembelian kendaraan.
+* Perubahan pekerjaan.
+* Perubahan karakter.
+* Perubahan bisnis.
+
+Manual save tersedia.
+
+Berikan peringatan sebelum keluar jika ada perubahan yang belum tersimpan.
+
+36. MOBILE-FIRST PERFORMANCE OPTIMIZATION
+
+Ini merupakan salah satu prioritas tertinggi.
+
+LifeVerse harus stabil di smartphone Android dan iPhone.
+
+Target:
+
+* Tidak mudah crash.
+* Tidak mengalami lag berat.
+* Tidak boros RAM.
+* Tidak cepat panas.
+* Loading map efisien.
+* Kontrol sentuh responsif.
+* Penggunaan GPU efisien.
+
+Buat pengaturan grafis:
+
+* Very Low.
+* Low.
+* Medium.
+* High.
+* Ultra.
+* Auto.
+
+Pengaturan meliputi:
+
+* Render resolution.
+* Shadow quality.
+* Render distance.
+* Texture quality.
+* Reflection.
+* Ambient occlusion.
+* Efek cuaca.
+* Partikel.
+* Kepadatan NPC.
+* Kepadatan kendaraan.
+* Vegetasi.
+
+Gunakan:
+
+* World streaming.
+* Chunk-based loading.
+* Level of Detail (LOD).
+* Frustum culling.
+* Occlusion culling.
+* Instanced rendering.
+* Texture compression.
+* Texture atlas.
+* Object pooling.
+* Efficient physics.
+* Efficient memory management.
+
+Jangan memuat seluruh kota sekaligus.
+
+Hanya aktifkan simulasi berat di sekitar pemain. NPC dan kendaraan jauh dapat menggunakan simulasi lebih ringan.
+
+Optimalkan React agar tidak melakukan render ulang yang tidak diperlukan setiap frame.
+
+Gunakan Web Worker untuk pekerjaan yang sesuai.
+
+Bersihkan geometry, material, texture, dan resource GPU yang sudah tidak digunakan.
+
+Tangani WebGL context loss dan pemulihan jika memungkinkan.
+
+Gunakan adaptive quality untuk menyesuaikan performa perangkat.
+
+PENTING: LOD dan optimasi bukan alasan untuk mengganti dunia dengan gambar 2D atau placeholder. Dunia tetap harus berbasis aset 3D sungguhan.
+
+37. KUALITAS GRAFIS DAN REALISME
+
+Gunakan:
+
+* PBR materials.
+* Normal maps.
+* Roughness.
+* Realistic lighting.
+* Ambient lighting.
+* Shadows.
+* Reflections jika perangkat mendukung.
+* Detail permukaan jalan.
+* Detail interior.
+* Vegetasi realistis.
+
+Tetap utamakan performa smartphone.
+
+38. ARSITEKTUR PROJECT
+
+Buat struktur project yang rapi dan modular.
+
+Pisahkan:
+
+* Core engine.
+* World system.
+* Map system.
+* Character system.
+* NPC system.
+* Vehicle system.
+* Physics.
+* Interaction.
+* Inventory.
+* Economy.
+* Jobs.
+* Property.
+* Phone.
+* GPS.
+* HUD.
+* Audio.
+* Weather.
+* Multiplayer.
+* Save system.
+* Performance manager.
+
+Jangan membuat satu file besar yang sulit dikelola.
+
+Dokumentasikan sistem penting.
+
+39. TAHAP PENGEMBANGAN
+
+Kerjakan secara bertahap agar project tidak berantakan.
+
+Tahap 1 — Fondasi
+
+* Setup project.
+* Engine 3D.
+* Kamera.
+* Kontrol karakter.
+* HUD.
+* Sistem input.
+* Sistem aset.
+
+Tahap 2 — Dunia
+
+* Map.
+* Terrain.
+* Jalan.
+* Bangunan.
+* Vegetasi.
+* Interior.
+* Streaming dunia.
+
+Tahap 3 — Gameplay
+
+* Kendaraan.
+* NPC.
+* Interaksi.
+* Inventory.
+* Senjata.
+* Pekerjaan.
+* Ekonomi.
+* Rumah.
+
+Tahap 4 — Kehidupan
+
+* Toko.
+* Rumah sakit.
+* Hotel.
+* Bisnis.
+* Transportasi umum.
+* Cuaca.
+* Hewan.
+* Hubungan.
+
+Tahap 5 — Sistem Lanjutan
+
+* HP.
+* GPS.
+* Bank.
+* Multiplayer.
+* Save.
+* Sistem hukum.
+
+Tahap 6 — Optimasi dan Pengujian
+
+* Pengujian smartphone.
+* Pengujian performa.
+* Perbaikan bug.
+* Optimasi memori.
+* Pengujian gameplay.
+
+Jangan mencoba membuat semua fitur sekaligus dalam satu perubahan besar.
+
+40. ATURAN KERJA CURSOR
+
+Sebelum coding:
+
+1. Periksa seluruh struktur project.
+2. Periksa file yang sudah tersedia.
+3. Periksa dependency.
+4. Periksa aset yang sudah tersedia.
+5. Buat rencana implementasi lengkap.
+6. Identifikasi kebutuhan aset dan sumber download.
+7. Identifikasi risiko performa smartphone.
+
+Ketika coding:
+
+* Kerjakan satu tahap demi satu tahap.
+* Jangan menghapus kode yang masih berfungsi tanpa alasan.
+* Jangan mengganti fitur lama dengan mockup.
+* Jangan membuat fitur palsu.
+* Jangan mengklaim implementasi berhasil sebelum diuji.
+* Periksa error setelah perubahan.
+* Pastikan seluruh sistem terintegrasi.
+
+Jika membutuhkan aset:
+
+* Cari aset yang sesuai.
+* Unduh file aslinya.
+* Periksa format dan lisensinya.
+* Optimalkan aset.
+* Masukkan ke project.
+* Tampilkan di dalam game.
+* Uji bentuk, ukuran, material, dan performanya.
+
+Jika ada kendala, jelaskan kendalanya dan berikan solusi teknis yang realistis.
+
+41. PENGUJIAN WAJIB
+
+Uji:
+
+* Berjalan.
+* Mengemudi.
+* Masuk dan keluar kendaraan.
+* GPS.
+* Interaksi NPC.
+* Inventory.
+* Senjata.
+* Rumah.
+* Bangunan.
+* Toko.
+* Cuaca.
+* Siklus siang malam.
+* Save dan load.
+* Perpindahan area.
+* Performa smartphone.
+
+Uji perangkat kelas bawah, menengah, dan atas jika tersedia.
+
+Pantau:
+
+* FPS.
+* Frame time.
+* RAM.
+* GPU.
+* Waktu loading.
+* Penggunaan baterai.
+* Suhu jika tersedia.
+* Crash.
+* WebGL context loss.
+
+Jangan mengklaim game selesai atau optimal tanpa pengujian nyata.
+
+42. HASIL AKHIR YANG DIINGINKAN
+
+LifeVerse V4 harus menjadi game simulasi kehidupan open-world 3D dengan dunia Indonesia yang luas dan realistis.
+
+Pemain dapat:
+
+* Menjelajahi kota dan desa.
+* Memiliki rumah.
+* Membeli kendaraan.
+* Bekerja.
+* Menghasilkan uang.
+* Berbisnis.
+* Berbelanja.
+* Berinteraksi dengan NPC.
+* Menggunakan smartphone.
+* Menggunakan GPS.
+* Mengelola properti.
+* Mengendarai kendaraan.
+* Menggunakan senjata.
+* Berinteraksi dengan pemain lain.
+* Menjalani kehidupan virtual yang dinamis.
+
+Semua objek dunia menggunakan model 3D sungguhan. Semua fitur harus benar-benar bekerja. Tidak boleh ada placeholder.
+
+Game harus tetap dioptimalkan untuk smartphone dan dapat dikembangkan menjadi open-world yang lebih besar.
+
+MULAI DENGAN MENGANALISIS PROJECT DAN MEMBUAT RENCANA IMPLEMENTASI. JANGAN LANGSUNG MEMBUAT SEMUA FITUR SECARA ACAK. PERTAHANKAN SELURUH PERSYARATAN DI ATAS SELAMA PENGEMBANGAN.
