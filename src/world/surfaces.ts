@@ -12,7 +12,8 @@ export const CURB_WIDTH = 0.22;
 export const CURB_HEIGHT = 0.15;
 export const SIDEWALK_HEIGHT = ROAD_SURFACE_OFFSET + CURB_HEIGHT;
 export const ROAD_JUNCTION_CLEARANCE = 3;
-export const CURB_JUNCTION_CLEARANCE = 1.5;
+export const SIDEWALK_JUNCTION_CLEARANCE = 1.25;
+export const CURB_JUNCTION_CLEARANCE = 0.75;
 
 const ROAD_WIDTHS: Record<string, number> = {
   primary: 9,
@@ -331,6 +332,14 @@ export function overlapsOtherPavementAtLocal(
     return true;
   }
 
+  return overlapsOtherSidewalkAtLocal(roadId, x, z);
+}
+
+export function overlapsOtherSidewalkAtLocal(
+  roadId: string,
+  x: number,
+  z: number,
+): boolean {
   return roadSurfaces.some((road) => {
     if (road.id === roadId || road.id.localeCompare(roadId) > 0) {
       return false;
@@ -356,6 +365,101 @@ export function overlapsOtherPavementAtLocal(
       });
     });
   });
+}
+
+export function sidewalkJunctionHeightOffsetAtLocal(
+  roadId: string,
+  x: number,
+  z: number,
+): number {
+  const sourceRoad = roadSurfaces.find((road) => road.id === roadId);
+  if (!sourceRoad || sourceRoad.sidewalkSides.length === 0) {
+    return SIDEWALK_HEIGHT;
+  }
+
+  let sourceDirection: LocalPoint | null = null;
+  let sourceSignedDistance = 0;
+  let nearestSourceDistance = Infinity;
+  for (let index = 0; index < sourceRoad.points.length - 1; index += 1) {
+    const start = sourceRoad.points[index];
+    const end = sourceRoad.points[index + 1];
+    const dx = end[0] - start[0];
+    const dz = end[1] - start[1];
+    const length = Math.hypot(dx, dz);
+    if (length < 0.001) {
+      continue;
+    }
+
+    const nearest = nearestSegment(x, z, start, end);
+    if (
+      nearest.projection >= 0 &&
+      nearest.projection <= 1 &&
+      nearest.distance < nearestSourceDistance
+    ) {
+      nearestSourceDistance = nearest.distance;
+      sourceDirection = [dx / length, dz / length];
+      sourceSignedDistance = nearest.signedDistance;
+    }
+  }
+
+  if (
+    !sourceDirection ||
+    !sourceRoad.sidewalkSides.some((side) => {
+      const sideDistance = sourceSignedDistance * side;
+      return (
+        sideDistance >= sourceRoad.halfWidth - 0.05 &&
+        sideDistance <=
+          sourceRoad.halfWidth + CURB_WIDTH + SIDEWALK_WIDTH + 0.05
+      );
+    })
+  ) {
+    return SIDEWALK_HEIGHT;
+  }
+
+  let nearestJunctionClearance = Infinity;
+  for (const road of roadSurfaces) {
+    if (road.id === roadId) {
+      continue;
+    }
+    for (let index = 0; index < road.points.length - 1; index += 1) {
+      const start = road.points[index];
+      const end = road.points[index + 1];
+      const dx = end[0] - start[0];
+      const dz = end[1] - start[1];
+      const length = Math.hypot(dx, dz);
+      if (length < 0.001) {
+        continue;
+      }
+
+      const alignment = Math.abs(
+        sourceDirection[0] * (dx / length) +
+          sourceDirection[1] * (dz / length),
+      );
+      if (alignment >= 0.97) {
+        continue;
+      }
+
+      const nearest = nearestSegment(x, z, start, end);
+      if (nearest.projection >= 0 && nearest.projection <= 1) {
+        nearestJunctionClearance = Math.min(
+          nearestJunctionClearance,
+          nearest.distance - road.halfWidth,
+        );
+      }
+    }
+  }
+
+  if (!Number.isFinite(nearestJunctionClearance)) {
+    return SIDEWALK_HEIGHT;
+  }
+
+  const blend = Math.min(
+    1,
+    Math.max(0, nearestJunctionClearance / SIDEWALK_JUNCTION_CLEARANCE),
+  );
+  const smoothBlend = blend * blend * (3 - 2 * blend);
+  const roadLevel = ROAD_SURFACE_OFFSET + 0.004;
+  return roadLevel + (SIDEWALK_HEIGHT - roadLevel) * smoothBlend;
 }
 
 export function isAtRoadJunction(
@@ -455,27 +559,13 @@ export function surfaceHeightAtLocal(x: number, z: number): number {
           nearest.projection >= 0 &&
           nearest.projection <= 1 &&
           sideDistance >= road.halfWidth &&
-          sideDistance <= road.halfWidth + CURB_WIDTH
-        ) {
-          if (
-            !overlapsOtherPavementAtLocal(road.id, x, z) &&
-            !isAtRoadJunction(road.id, x, z, ROAD_JUNCTION_CLEARANCE)
-          ) {
-            surfaceOffset = Math.max(surfaceOffset, SIDEWALK_HEIGHT);
-          }
-        } else if (
-          nearest.projection >= 0 &&
-          nearest.projection <= 1 &&
-          sideDistance >= road.halfWidth + CURB_WIDTH &&
           sideDistance <=
             road.halfWidth + CURB_WIDTH + SIDEWALK_WIDTH
         ) {
-          if (
-            !overlapsOtherPavementAtLocal(road.id, x, z) &&
-            !isAtRoadJunction(road.id, x, z, ROAD_JUNCTION_CLEARANCE)
-          ) {
-            surfaceOffset = Math.max(surfaceOffset, SIDEWALK_HEIGHT);
-          }
+          surfaceOffset = Math.max(
+            surfaceOffset,
+            sidewalkJunctionHeightOffsetAtLocal(road.id, x, z),
+          );
         }
       }
     }

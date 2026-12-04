@@ -42,8 +42,9 @@ import {
   SIDEWALK_WIDTH,
   isAtRoadJunction,
   isOnOtherRoadAtLocal,
-  overlapsOtherPavementAtLocal,
+  overlapsOtherSidewalkAtLocal,
   roadWidth,
+  sidewalkJunctionHeightOffsetAtLocal,
   sidewalkSidesByRoad,
 } from "./surfaces";
 
@@ -221,6 +222,7 @@ function makeRoadGeometry(
   sourcePoints?: LocalPoint[],
   clipSidewalkOverlaps = false,
   clipIntersections = false,
+  blendSidewalkJunctions = false,
 ): BufferGeometry | null {
   const rawPoints = (sourcePoints ??
     feature.coordinates.map((coordinate) => projectCoordinate(coordinate)))
@@ -241,8 +243,8 @@ function makeRoadGeometry(
     const start = rawPoints[index];
     const end = rawPoints[index + 1];
     const segmentLength = Math.hypot(end[0] - start[0], end[1] - start[1]);
-    const sampleStep = clipSidewalkOverlaps
-      ? 0.6
+    const sampleStep = clipSidewalkOverlaps || blendSidewalkJunctions
+      ? 0.3
       : clipIntersections
         ? 0.35
         : 1.5;
@@ -272,41 +274,37 @@ function makeRoadGeometry(
 
       const startNormal = roadNormalAt(points, index);
       const endNormal = roadNormalAt(points, index + 1);
-      const blocked =
-        [0, 0.5, 1].some((along) =>
-          [-width / 2, 0, width / 2].some((crossOffset) => {
-            const x =
-              start[0] +
-              dx * along +
-              (startNormal[0] +
-                (endNormal[0] - startNormal[0]) * along) *
-                (lateralOffset + crossOffset);
-            const z =
-              start[1] +
-              dz * along +
-              (startNormal[1] +
-                (endNormal[1] - startNormal[1]) * along) *
-                (lateralOffset + crossOffset);
-            return (
-              (clipSidewalkOverlaps &&
-                (isBlockedAt(x, z) ||
-                  overlapsOtherPavementAtLocal(feature.id, x, z) ||
-                  isAtRoadJunction(
-                    feature.id,
-                    x,
-                    z,
-                    ROAD_JUNCTION_CLEARANCE,
-                  ))) ||
-              (clipIntersections &&
-                isAtRoadJunction(
-                  feature.id,
-                  x,
-                  z,
-                  ROAD_JUNCTION_CLEARANCE,
-                ))
-            );
-          }),
+      const along = 0.5;
+      const crossOffsets = clipSidewalkOverlaps
+        ? [0]
+        : [-width / 2, 0, width / 2];
+      const blocked = crossOffsets.some((crossOffset) => {
+        const x =
+          start[0] +
+          dx * along +
+          (startNormal[0] +
+            (endNormal[0] - startNormal[0]) * along) *
+            (lateralOffset + crossOffset);
+        const z =
+          start[1] +
+          dz * along +
+          (startNormal[1] +
+            (endNormal[1] - startNormal[1]) * along) *
+            (lateralOffset + crossOffset);
+        return (
+          (clipSidewalkOverlaps &&
+            (isBlockedAt(x, z) ||
+              isOnOtherRoadAtLocal(feature.id, x, z) ||
+              overlapsOtherSidewalkAtLocal(feature.id, x, z))) ||
+          (clipIntersections &&
+            isAtRoadJunction(
+              feature.id,
+              x,
+              z,
+              ROAD_JUNCTION_CLEARANCE,
+            ))
         );
+      });
       if (blocked) {
         if (run.length > 1) {
           runs.push(run);
@@ -330,6 +328,7 @@ function makeRoadGeometry(
           path,
           false,
           false,
+          blendSidewalkJunctions,
         ),
       )
       .filter((geometry): geometry is BufferGeometry => geometry !== null);
@@ -356,7 +355,14 @@ function makeRoadGeometry(
       const lateral = halfWidth - (width * cross) / crossSegments;
       const x = centerX + normalX * lateral;
       const z = centerZ + normalZ * lateral;
-      positions.push(x, terrainHeightAtLocal(x, z) + heightOffset, z);
+      const surfaceOffset = blendSidewalkJunctions
+        ? sidewalkJunctionHeightOffsetAtLocal(feature.id, x, z)
+        : heightOffset;
+      positions.push(
+        x,
+        terrainHeightAtLocal(x, z) + surfaceOffset,
+        z,
+      );
       uvs.push(x / 2.35, z / 2.35);
     }
     crossSections += 1;
@@ -479,11 +485,12 @@ function makeCurbs(
   const black: BufferGeometry[] = [];
   const white: BufferGeometry[] = [];
   const unitBox = new BoxGeometry(1, CURB_HEIGHT, CURB_WIDTH);
-  const up = new Vector3(0, 1, 0);
+  const curbAxis = new Vector3(1, 0, 0);
   const rotation = new Quaternion();
   const transform = new Matrix4();
   const scale = new Vector3();
   const center = new Vector3();
+  const tangent = new Vector3();
   let distanceAlongRoad = 0;
 
   for (let index = 0; index < points.length - 1; index += 1) {
@@ -496,11 +503,11 @@ function makeCurbs(
       continue;
     }
 
-    const subdivisions = Math.ceil(segmentLength / 1.15);
+    const subdivisions = Math.ceil(segmentLength / 0.4);
     for (let part = 0; part < subdivisions; part += 1) {
       const startT = part / subdivisions;
       const endT = (part + 1) / subdivisions;
-      const midT = (startT + endT) / 2;
+      const midT = (part + 0.5) / subdivisions;
       const curbLength = segmentLength / subdivisions;
       const midX = start[0] + dx * midT;
       const midZ = start[1] + dz * midT;
@@ -511,43 +518,54 @@ function makeCurbs(
         Math.floor((distanceAlongRoad + (part * curbLength)) / 1.15) % 2 === 0
           ? white
           : black;
-      const yaw = Math.atan2(-dz, dx);
-      rotation.setFromAxisAngle(up, yaw);
-      scale.set(Math.max(0.12, curbLength - 0.035), 1, 1);
 
       for (const roadSide of roadSides) {
         const side = -roadSide;
         const curbX = midX + normalX * offset * side;
         const curbZ = midZ + normalZ * offset * side;
-        const curbAtJunction = [startT, midT, endT].some((along) => {
-          const x =
-            start[0] + dx * along + normalX * offset * side;
-          const z =
-            start[1] + dz * along + normalZ * offset * side;
-          return (
-            isOnOtherRoadAtLocal(
-              feature.id,
-              x,
-              z,
-              CURB_WIDTH / 2 + 0.03,
-            ) ||
-            isAtRoadJunction(
-              feature.id,
-              x,
-              z,
-              CURB_JUNCTION_CLEARANCE,
-            )
+        const curbAtJunction =
+          isOnOtherRoadAtLocal(
+            feature.id,
+            curbX,
+            curbZ,
+            CURB_WIDTH / 2 + 0.03,
+          ) ||
+          isAtRoadJunction(
+            feature.id,
+            curbX,
+            curbZ,
+            CURB_JUNCTION_CLEARANCE,
           );
-        });
         if (curbAtJunction) {
           continue;
         }
+        const curbStartX =
+          start[0] + dx * startT + normalX * offset * side;
+        const curbStartZ =
+          start[1] + dz * startT + normalZ * offset * side;
+        const curbEndX =
+          start[0] + dx * endT + normalX * offset * side;
+        const curbEndZ =
+          start[1] + dz * endT + normalZ * offset * side;
+        const curbStartY =
+          terrainHeightAtLocal(curbStartX, curbStartZ) +
+          ROAD_SURFACE_OFFSET +
+          CURB_HEIGHT / 2;
+        const curbEndY =
+          terrainHeightAtLocal(curbEndX, curbEndZ) +
+          ROAD_SURFACE_OFFSET +
+          CURB_HEIGHT / 2;
+        tangent.set(
+          curbEndX - curbStartX,
+          curbEndY - curbStartY,
+          curbEndZ - curbStartZ,
+        );
+        scale.set(tangent.length(), 1, 1);
+        rotation.setFromUnitVectors(curbAxis, tangent.normalize());
         center.set(
-          curbX,
-          terrainHeightAtLocal(curbX, curbZ) +
-            ROAD_SURFACE_OFFSET +
-            CURB_HEIGHT / 2,
-          curbZ,
+          (curbStartX + curbEndX) / 2,
+          (curbStartY + curbEndY) / 2,
+          (curbStartZ + curbEndZ) / 2,
         );
         transform.compose(center, rotation, scale);
         colorBucket.push(unitBox.clone().applyMatrix4(transform));
@@ -670,6 +688,8 @@ export function buildWorldGeometry(): WorldGeometry {
             SIDEWALK_HEIGHT,
             side * (roadWidth(feature) / 2 + CURB_WIDTH + SIDEWALK_WIDTH / 2),
             undefined,
+            true,
+            false,
             true,
           );
           if (sidewalk) {
