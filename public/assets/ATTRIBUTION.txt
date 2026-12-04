@@ -1,0 +1,39 @@
+Casual human character
+Creator: Quaternius
+Source pack: https://quaternius.com/packs/ultimatemodularcharacters.html
+License: CC0 1.0 Universal
+License text: https://creativecommons.org/publicdomain/zero/1.0/
+
+Aerial Asphalt 01
+Asset: https://polyhaven.com/a/aerial_asphalt_01
+Diffuse, normal (OpenGL), and roughness maps downloaded at 1K resolution.
+License: CC0 1.0
+License details: https://polyhaven.com/license
+
+Poly Haven PBR textures
+Assets:
+- Asphalt Floor: https://polyhaven.com/a/asphalt_floor
+- Brushed Concrete: https://polyhaven.com/a/brushed_concrete
+- Beige Wall 001: https://polyhaven.com/a/beige_wall_001
+- Brick Wall 001: https://polyhaven.com/a/brick_wall_001
+Diffuse, normal (OpenGL), and roughness maps downloaded at 1K resolution.
+License: CC0 1.0
+License details: https://polyhaven.com/license
+
+Kloppenheim 06 Pure Sky
+Asset: https://polyhaven.com/a/kloppenheim_06_puresky
+1K HDR environment map, used for reflections on building windows.
+License: CC0 1.0
+License details: https://polyhaven.com/license
+
+Building models
+The 36 exterior building designs are original procedural geometry authored
+in this project in src/world/buildingCatalog.ts. Existing Poly Haven CC0 PBR
+textures are listed above. The geometry is instanced across mapped OSM
+building footprints.
+
+Silver Sedan
+Asset: https://mint.gg/free-3d-models/silver-sedan-car
+Source: https://github.com/mintdotgg/free-3d-models
+License: CC0 1.0 Universal
+License text: https://creativecommons.org/publicdomain/zero/1.0/

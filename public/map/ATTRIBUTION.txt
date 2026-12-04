@@ -1,0 +1,12 @@
+OpenStreetMap data
+Copyright OpenStreetMap contributors
+License: Open Database License (ODbL) 1.0
+Copyright and license: https://www.openstreetmap.org/copyright
+Source: https://api.openstreetmap.org/api/0.6/map?bbox=110.3678,-7.8028,110.3703,-7.8003
+Area: central Yogyakarta, Indonesia
+
+Elevation data
+Dataset: SRTM 90m
+Provider: OpenTopodata
+Endpoint: https://api.opentopodata.org/v1/srtm90m
+Sampling: 7 x 7 grid, bilinear interpolation
