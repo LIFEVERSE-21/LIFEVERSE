@@ -29,10 +29,11 @@ npm run dev
   building footprints, with collision boundaries and a 7x7 SRTM 90m elevation
   grid. Roads are built from mapped alignments and lane counts, with markings
   for one- and two-way roads; mapped asphalt paths share the road material.
-  Roads, sidewalks, and curbs follow the terrain mesh elevation. Sidewalks are
-  clipped against building footprints and overlapping pavement, while curbs
-  and lane markings stop at junctions. Player footing follows the resulting
-  road and sidewalk surfaces.
+  Roads, sidewalks, and curbs follow the terrain mesh elevation. Sidewalks
+  stop at building footprints, intersecting road surfaces, and duplicate
+  sidewalk strips; they transition down toward street level at junctions.
+  Curbs follow terrain slopes and open at road crossings. Player footing
+  follows the resulting road and sidewalk surfaces.
 - Mapped OSM buildings use 36 original procedural
   architectural designs across 12 Indonesian and urban building styles:
   shophouses, warungs, kampung houses, joglo houses, villas, apartments,
@@ -73,3 +74,6 @@ npm run dev
 
 Do not replace missing licensed assets with primitive stand-ins or claim a
 feature is complete before it has been integrated and tested.
+
+See [PROJECT_STATUS.md](./PROJECT_STATUS.md) for the current phase and next
+validation steps.
